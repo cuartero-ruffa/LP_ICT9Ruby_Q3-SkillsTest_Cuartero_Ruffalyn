@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Registration Form </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<style> 
+
+body {
+    background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4udmih3Ux6tLSGZDiXS5bjQpevnlfykkNVQ&s") center fixed;
+    background-size: cover;
+    color: #fff;} 
+
+.navbar {
+    background: rgba(15,15,25,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;}
+
+.logo {
+    width: 38px;}
+
+.nav-left a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 15px;
+    transition: 0.3s;}
+
+.nav-left a:hover {
+    color: #4da3ff;}
+
+.nav-right button {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-left: 8px;}
+
+.book-btn {
+    background: #ffc107;
+    color: #000;}
+
+.book-btn:hover {
+    background: #e0a800;}
+
+.create-btn {
+    background: #1a73e8;
+    color: white;}
+
+.create-btn:hover {
+    background: #0d5bd3;}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 20px;}
+
+.form-card {
+    display: flex;
+    flex-direction: row;
+    width: 850px;
+    max-width: 100%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    overflow: hidden;
+    transition: transform 0.3s;}
+
+.form-card:hover {
+    transform: translateY(-5px);}
+
+.left {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    padding: 30px;}
+
+.profile-pic {
+    width: 130px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 3px solid rgba(255,255,255,0.4);}
+
+.file-input {
+    color: #fff;}
+
+.right {
+    width: 60%;
+    padding: 30px;}
+
+.notice {
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    text-align: center;
+    transition: all 0.3s;}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.9);
+    font-size: 14px;
+    transition: 0.3s;}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 5px #4da3ff;}
+
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;}
+
+
+.checkbox {
+    font-size: 13px;
+    margin-top: 8px;}
+
+.create-account {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #00c853;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;}
+
+.create-account:hover {
+    background: #00a844;}
+
+.cancel {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #ccc;
+    cursor: pointer;
+    transition: 0.3s;}
+
+.cancel:hover {
+    background: #aaa;}
+
+@media (max-width: 768px) {
+    .form-card {
+        flex-direction: column;}
+    .left, .right {
+        width: 100%;}}
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-left">
+        <img src="data:image/png;base64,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" class="logo">
+        <a href="#"> Home </a>
+        <a href="#"> Fare Matrix </a>
+        <a href="#"> Schedule </a>
+        <a href="#"> Help </a>
+    </div>
+    <div class="nav-right">
+        <button class="btn btn-light " style="color: palevioletred;"> Book Now </button>
+        <button class="btn btn-light" style="color: palevioletred;"> Create Account </button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-card">
+
+<div class="left">
+    <img id="profilePreview" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRisqhpeHS6n5MJD4QVio6orKHetj075YrHJA&s" class="profile-pic">
+    <input type="file" class="file-input" accept="image/*" onchange="previewImage(event)">
+</div>
+
+    <script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById("profilePreview");
+
+        if (input.files && input.files[0]) {
+             const reader = new FileReader();
+        reader.onload = function(e) {
+                preview.src = e.target.result;
+        }
+            reader.readAsDataURL(input.files[0]);}}
+
+    </script>
+        <div class="right">
+            <div id="formNotice" class="notice" style="display:none;"></div>
+            <h2 class="title"> REGISTRATION 📝 </h2>
+            <input type="text" placeholder="First Name" id="fname">
+            <input type="text" placeholder="Last Name" id="lname">
+
+            <div class="row">
+            <div class="col">
+                <input type="number" placeholder="Age" id="age">
+            </div>
+            
+            <div>
+            <div class="col">
+                <input type="text" placeholder="Contact Number" id="contact">
+            </div>
+
+            <input type="email" placeholder="Email" id="email">
+            <input type="text" placeholder="Username" id="username">
+            <input type="password" placeholder="Password" id="password">
+            
+            <div class="row">
+           <div class="col">
+           <div class="form-check mb-3">
+           <label class="form-check-label" style="color: white;">
+           <input class="form-check-input" type="checkbox" name="remember"> I Accept Terms and Privacy Policy. </label>
+           </div>
+
+            <button class="btn btn-light" style="color: palevioletred;" onclick="showNotice()">Create my account</button>
+            <button class="btn btn-light" style="color: palevioletred;" onclick="resetForm()">Cancel</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+function showNotice() {
+    const notice = document.getElementById("formNotice");
+    notice.innerHTML = "✅ Account created successfully!";
+    notice.style.display = "block";
+    setTimeout(() => { notice.style.display = "none"; }, 3000);
+}
+
+function resetForm() {
+    document.querySelector("form")?.reset();
+    const notice = document.getElementById("formNotice");
+    notice.style.display = "none";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
